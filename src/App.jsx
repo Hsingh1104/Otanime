@@ -1,10 +1,15 @@
 import './App.css'
+import { Routes, Route } from 'react-router'
+import Homepage from './pages/Homepage'
 
 function App() {
 
   return (
     <div>
-      <h1>Hello, LaunchCode</h1>
+      <Routes>
+          <Route path="/" element={<Homepage />} />
+      </Routes>
+
     </div>
   )
 }
