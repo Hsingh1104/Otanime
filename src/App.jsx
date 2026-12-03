@@ -1,13 +1,15 @@
 import './App.css'
 import { Routes, Route } from 'react-router'
-import Homepage from './pages/Homepage'
+import HomePage from './pages/Homepage'
+import DiscoveryPage from './pages/DiscoveryPage'
 
 function App() {
 
   return (
     <div>
       <Routes>
-          <Route path="/" element={<Homepage />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/discover" element={<DiscoveryPage />} />
       </Routes>
 
     </div>
