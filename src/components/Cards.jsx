@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
 
 export default function Cards( {search} ){
     const [cardData, setCardData] = useState( {data: []} );
-    const userSearch = search.trim()
+    const userSearch = search.trim();
+    const navigate = useNavigate();
     
     useEffect(() => {
         fetch(`https://api.tenrai.org/v1/anime?q=${userSearch}`)
@@ -12,14 +14,14 @@ export default function Cards( {search} ){
 
     return(
         <div className= "cards"> {cardData.data.map((anime) => (
-            <div key={anime.mal_id}>
+            <button key={anime.mal_id} onClick={()=> navigate(`/discover/${anime.mal_id}`)}>
                 <img 
                 src= {anime.images.jpg.image_url} 
-                alt= "Cover poster for {anime.title}"
+                alt= {`Cover poster for {anime.title}`}
                 />
             <p>{anime.title}</p>
             <p>{anime.score}</p>
-            </div>
+            </button>
             ))}
         </div>
         )
