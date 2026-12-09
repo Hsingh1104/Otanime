@@ -1,6 +1,8 @@
 import Navigation from "../components/Navigation"
+import { useNavigate } from "react-router"
 
 export default function HomePage(){
+    const navigate = useNavigate();
 
     return(
         <div>
@@ -8,7 +10,7 @@ export default function HomePage(){
             <Navigation/>
             <h2>Track, discover, and find your next anime .</h2>
             <p>Browse anime, organize your watchlist, and get recommendations based on what you like.</p>
-            <button>Enter</button>
+            <button onClick={() => navigate (`/discover`)}>Enter</button>
         </div>
     )
 }

@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
 import Header from "../components/Header"
-import { useParams } from "react-router"
+import { useParams, useNavigate } from "react-router"
 
 export default function(){
     const [animeDetails, setAnimeDetails] = useState();
     const {id} = useParams();
+    const navigate = useNavigate();
 
     useEffect(()=> {
         fetch(`https://api.tenrai.org/v1/anime/${id}`)
@@ -19,9 +20,26 @@ export default function(){
                 src= {animeDetails?.data?.images?.jpg?.image_url} 
                 alt= {`Cover poster for {animeDetails?.data?.title}`}
                 />
+            <h3>{animeDetails?.data?.title}</h3>
+            <li>
+                <ul>{animeDetails?.data?.score}</ul>
+                <ul>{animeDetails?.data?.episodes} Episodes</ul>
+                <ul>{animeDetails?.data?.airing ? "New Episodes Coming!" : "" }</ul>
+            </li>
+            <p>{animeDetails?.data?.synopsis?.replace("[Written by MAL Rewrite]", "")}</p>
+            <button> + ADD TO WATCHLIST !</button>
+            <button>LIKE !</button>
+            <br/>
+            <button onClick={() => navigate (`/discover`)}>Back To Discover</button>
         </div>
 
 
 
     )
 }
+
+// TO DO:
+// 1. add conditional to "episodes" if only 1 episode
+// 2. add like and rating emoji's
+// 3. make buttons work
+// 4. error handling 
