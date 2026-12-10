@@ -2,10 +2,18 @@ import { useState, useEffect } from "react";
 import Header from "../components/Header"
 import { useParams, useNavigate } from "react-router"
 
-export default function(){
+export default function( {setWatchList} ){
     const [animeDetails, setAnimeDetails] = useState();
     const {id} = useParams();
     const navigate = useNavigate();
+
+    const handleWatchList = () => {
+        if (!animeDetails?.data) return;
+
+        setWatchList((currentList) => [
+            ...currentList, animeDetails?.data
+        ]);
+    };
 
     useEffect(()=> {
         fetch(`https://api.tenrai.org/v1/anime/${id}`)
@@ -27,7 +35,7 @@ export default function(){
                 <ul>{animeDetails?.data?.airing ? "New Episodes Coming!" : "" }</ul>
             </li>
             <p>{animeDetails?.data?.synopsis?.replace("[Written by MAL Rewrite]", "")}</p>
-            <button> + ADD TO WATCHLIST !</button>
+            <button onClick = {handleWatchList}> + ADD TO WATCHLIST !</button>
             <button>LIKE !</button>
             <br/>
             <button onClick={() => navigate (`/discover`)}>Back To Discover</button>
