@@ -23,6 +23,14 @@ export default function WatchListPage( {watchList, setWatchList} ){
         );
     };
 
+// handler function for removing anime:
+    const handleRemoveAnime = (id) => {
+        setWatchList((currentList) =>
+        currentList.filter((anime)=> anime.mal_id !== id)
+    );
+    };
+
+
     return(
         <div>
             <Header/>
@@ -48,7 +56,7 @@ export default function WatchListPage( {watchList, setWatchList} ){
                             <option value="watching">Watching</option>
                             <option value="completed">Completed</option>
                     </select>
-                    <button>remove</button>
+                    <button onClick={() => handleRemoveAnime(savedAnime.mal_id)}>remove</button>
                     </div>))}
                     
                 </div>

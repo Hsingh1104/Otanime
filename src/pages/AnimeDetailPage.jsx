@@ -7,13 +7,25 @@ export default function AnimeDetailPage( {setWatchList} ){
     const {id} = useParams();
     const navigate = useNavigate();
 
+// updated handler function to prevent duplicates by checking animes from currentList 
     const handleWatchList = () => {
         if (!animeDetails?.data) return;
 
-        setWatchList((currentList) => [
-            ...currentList, {...animeDetails?.data, status: "planned"}
-        ]);
+        setWatchList((currentList) => {
+            console.log("Current list:", currentList);
+            console.log("Adding anime ID:", animeDetails.data.mal_id);
+            for (let animes of currentList) {
+                if (animes.mal_id === animeDetails.data.mal_id) {
+                    return currentList;
+                }
+            }
+
+            return [
+                ...currentList, {...animeDetails.data, status: "planned"}
+            ];
+        });
     };
+            
 
     useEffect(()=> {
         fetch(`https://api.tenrai.org/v1/anime/${id}`)
