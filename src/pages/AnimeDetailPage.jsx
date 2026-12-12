@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import Header from "../components/Header"
 import { useParams, useNavigate } from "react-router"
 
-export default function( {setWatchList} ){
+export default function AnimeDetailPage( {setWatchList} ){
     const [animeDetails, setAnimeDetails] = useState();
     const {id} = useParams();
     const navigate = useNavigate();
@@ -11,7 +11,7 @@ export default function( {setWatchList} ){
         if (!animeDetails?.data) return;
 
         setWatchList((currentList) => [
-            ...currentList, animeDetails?.data
+            ...currentList, {...animeDetails?.data, status: "planned"}
         ]);
     };
 

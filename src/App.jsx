@@ -22,7 +22,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/discover" element={<DiscoveryPage />} />
           <Route path="/discover/:id" element={<AnimeDetailPage setWatchList = {setWatchList}/>} />
-          <Route path="/watchlist" element={<WatchListPage watchList={watchList}/>} /> 
+          <Route path="/watchlist" element={<WatchListPage watchList={watchList} setWatchList={setWatchList}/>} /> 
       </Routes>
 
     </div>
