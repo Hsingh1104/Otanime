@@ -7,7 +7,7 @@ export default function Cards( {search} ){
     const navigate = useNavigate();
     
     useEffect(() => {
-        fetch(`https://api.tenrai.org/v1/anime?q=${userSearch}`)
+        fetch(`https://api.tenrai.org/v1/anime?q=${userSearch}&order_by=members&sort=desc&sfw-strict`)
             .then((response) => response.json())
             .then((data) => setCardData(data));
     }, [userSearch]);

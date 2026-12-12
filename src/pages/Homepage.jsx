@@ -1,16 +1,22 @@
 import Navigation from "../components/Navigation"
 import { useNavigate } from "react-router"
+import "./HomePage.css"
 
 export default function HomePage(){
     const navigate = useNavigate();
 
     return(
-        <div>
-            <h1>Otanime</h1>
+        <div className="home-page">
             <Navigation/>
-            <h2>Track, discover, and find your next anime .</h2>
+            <div className="home-page-content">
+            <img
+                src= "/images/OtanimeLogo.png"
+                alt= "Otanime Logo"
+                className="home-page-logo"/>
+            <h2>Track, discover, and find your next <span className="pink-bold">anime.</span></h2>
             <p>Browse anime, organize your watchlist, and get recommendations based on what you like.</p>
             <button onClick={() => navigate (`/discover`)}>Enter</button>
+            </div>
         </div>
     )
 }

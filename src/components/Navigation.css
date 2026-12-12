@@ -1,0 +1,26 @@
+.nav-menu ul {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 30px;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+
+.nav-menu ul li a {
+    text-decoration: none;
+    color: #F8F6FC;
+    font-weight: 600;
+    transition: color 0.5s ease;
+}
+
+.nav-menu ul li a:hover {
+    color: #F4A1C4;
+}
+
+.nav-menu {
+    background-color: rgba(23, 43, 77, 0.5);
+    padding: 20px 40 px;
+}

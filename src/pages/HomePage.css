@@ -1,0 +1,38 @@
+.home-page {
+    display: flex;
+    flex-direction: column;
+    background-image: url("/images/CherryBlossom.png");
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+}
+
+.home-page-logo {
+    width:500px;
+    max-width: 90%;
+    height: auto;
+}
+
+.home-page-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 8%;
+}
+
+.home-page-content h2 {
+    color: #F8F6FC;
+    font-size: 30px;
+    text-align: center;
+}
+
+.home-page-content p {
+    color: #172B4D;
+    font-size: 20px;
+    text-align: center;
+    font-weight: 500;
+    line-height: 1.5;
+    max-width: 500px;
+}

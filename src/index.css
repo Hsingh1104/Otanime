@@ -1,3 +1,9 @@
 body {
     background-color: #3773e365;
+    margin: 0;
+}
+
+.pink-bold {
+    color: #F4A1C4;
+    font-weight: bold;
 }
