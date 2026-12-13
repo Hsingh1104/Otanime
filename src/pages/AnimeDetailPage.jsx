@@ -45,11 +45,11 @@ export default function AnimeDetailPage( {setWatchList} ){
             />
             <section className="anime-detail-info">
                 <h3>{animeDetails?.data?.title}</h3>
-                <li>
-                    <ul>★ {animeDetails?.data?.score}</ul>
-                    <ul>{animeDetails?.data?.episodes} Episodes</ul>
-                    <ul>{animeDetails?.data?.airing ? "New Episodes Coming!" : "" }</ul>
-                </li>
+                <ul>
+                    <li>★ {animeDetails?.data?.score}</li>
+                    {animeDetails?.data?.episodes && ( <li>{animeDetails.data.episodes} Episodes</li> )}
+                    {animeDetails?.data?.airing && ( <li>New Episodes Coming!</li> )}
+                </ul>
                 <p className="anime-detail-synopsis">{animeDetails?.data?.synopsis?.replace("[Written by MAL Rewrite]", "")}</p>
                 <div className="anime-detail-actions"><button onClick = {handleWatchList}> + ADD TO WATCHLIST!</button>
                     <button>LIKE 🤍</button>
@@ -61,9 +61,3 @@ export default function AnimeDetailPage( {setWatchList} ){
         </div>
     )
 }
-
-// TO DO:
-// 1. add conditional to "episodes" if only 1 episode
-// 2. add like and rating emoji's
-// 3. make buttons work
-// 4. error handling 

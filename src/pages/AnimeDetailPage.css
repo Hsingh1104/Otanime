@@ -50,15 +50,16 @@
 
 /* Score, episodes, airing status */
 
-.anime-detail-info > li {
+.anime-detail-info > ul {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
     list-style: none;
     margin-bottom: 25px;
+    padding: 0;
 }
 
-.anime-detail-info > li > ul {
+.anime-detail-info > ul > li {
     background-color: var(--lavender);
     color: var(--navy);
 
@@ -69,10 +70,6 @@
     font-size: 14px;
     font-weight: 700;
     list-style: none;
-}
-
-.anime-detail-info > li > ul:empty {
-    display: none;
 }
 
 /* Description */
@@ -157,7 +154,7 @@
         text-align: center;
     }
 
-    .anime-detail-info > li {
+    .anime-detail-info > ul {
         justify-content: center;
         padding: 0;
     }
