@@ -1,0 +1,42 @@
+.discovery-page-content {
+    padding: 30px;
+}
+
+
+.discovery-title {
+    color: var(--off-white);
+    font-size: 35px;
+    text-align: center;
+}
+
+.searchbar {
+    width: 100%;
+    max-width: 500px;
+    padding: 15px;
+    border-radius: 25px;
+    background-color: var(--off-white);
+    display: block;
+    box-sizing: border-box;
+    margin: 0 auto 30px;
+    border: none;
+}
+
+@media (max-width: 900px) {
+    .discovery-content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .discovery-content {
+        padding: 15px;
+    }
+
+    .discovery-title {
+        font-size: 28px;
+    }
+
+    .searchbar {
+        max-width: 100%;
+    }
+}

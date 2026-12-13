@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Header from "../components/Header"
 import { useParams, useNavigate } from "react-router"
+import "./AnimeDetailPage.css"
 
 export default function AnimeDetailPage( {setWatchList} ){
     const [animeDetails, setAnimeDetails] = useState();
@@ -34,27 +35,30 @@ export default function AnimeDetailPage( {setWatchList} ){
     },[id])
 
     return(
-        <div>
+        <div className="anime-detail-page">
             <Header/>
+            <main className="anime-detail-content">
             <img 
+                className="anime-detail-poster"
                 src= {animeDetails?.data?.images?.jpg?.image_url} 
                 alt= {`Cover poster for {animeDetails?.data?.title}`}
-                />
-            <h3>{animeDetails?.data?.title}</h3>
-            <li>
-                <ul>{animeDetails?.data?.score}</ul>
-                <ul>{animeDetails?.data?.episodes} Episodes</ul>
-                <ul>{animeDetails?.data?.airing ? "New Episodes Coming!" : "" }</ul>
-            </li>
-            <p>{animeDetails?.data?.synopsis?.replace("[Written by MAL Rewrite]", "")}</p>
-            <button onClick = {handleWatchList}> + ADD TO WATCHLIST !</button>
-            <button>LIKE !</button>
-            <br/>
-            <button onClick={() => navigate (`/discover`)}>Back To Discover</button>
+            />
+            <section className="anime-detail-info">
+                <h3>{animeDetails?.data?.title}</h3>
+                <li>
+                    <ul>★ {animeDetails?.data?.score}</ul>
+                    <ul>{animeDetails?.data?.episodes} Episodes</ul>
+                    <ul>{animeDetails?.data?.airing ? "New Episodes Coming!" : "" }</ul>
+                </li>
+                <p className="anime-detail-synopsis">{animeDetails?.data?.synopsis?.replace("[Written by MAL Rewrite]", "")}</p>
+                <div className="anime-detail-actions"><button onClick = {handleWatchList}> + ADD TO WATCHLIST!</button>
+                    <button>LIKE 🤍</button>
+                    <br/>
+                </div>
+                <button className="anime-back-button" onClick={() => navigate (`/discover`)}>Back To Discover</button>
+            </section>
+            </main>
         </div>
-
-
-
     )
 }
 

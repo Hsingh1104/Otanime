@@ -1,5 +1,6 @@
 import Header from "../components/Header"
 import { useState, useEffect } from "react"
+import "./WatchListPage.css";
 
 export default function WatchListPage( {watchList, setWatchList} ){
     const [currentTab, setCurrentTab] = useState("all");
@@ -32,23 +33,31 @@ export default function WatchListPage( {watchList, setWatchList} ){
 
 
     return(
-        <div>
+        <div className="watchlist-page">
             <Header/>
-            <h2>MY WATCHLIST !</h2>
-            <button onClick = {()=> setCurrentTab("all")}>All</button>
-            <button onClick = {()=> setCurrentTab("watching")}>Watching</button>
-            <button onClick = {()=> setCurrentTab("planned")}>Plan To Watch</button>
-            <button onClick = {()=> setCurrentTab("completed")}>Completed</button>
-            {filteredList.length === 0 ? <p>No anime to show</p> : 
-                <div> {filteredList.map((savedAnime) => ( 
+            <main className="watchlist-content">
+                <h2 className="watchlist-title">MY WATCHLIST !</h2>
+                    <div className="watchlist-tabs">
+                        <button className={currentTab === "all" ? "active" : ""}
+                        onClick = {()=> setCurrentTab("all")}>All</button>
+                        <button className={currentTab === "watching" ? "active" : ""}
+                        onClick = {()=> setCurrentTab("watching")}>Watching</button>
+                        <button className={currentTab === "planned" ? "active" : ""}
+                        onClick = {()=> setCurrentTab("planned")}>Plan To Watch</button>
+                        <button className={currentTab === "completed" ? "active" : ""}
+                        onClick = {()=> setCurrentTab("completed")}>Completed</button>
+                    </div>
+
+                {filteredList.length === 0 ? <p className="watchlist-empty">No anime to show</p> : 
+                <div className="watchlist-items"> {filteredList.map((savedAnime) => ( 
                     
-                    <div key={savedAnime.mal_id} >
-                        <img 
+                    <div className="watchlist-item" key={savedAnime.mal_id} >
+                        <img className="watchlist-poster"
                         src= {savedAnime.images.jpg.image_url} 
                         alt= {`Cover poster for {savedAnime.title}`}
                         />
-                    <p> {savedAnime.title}</p> 
-                    <select 
+                    <p className="watchlist-anime-title"> {savedAnime.title}</p> 
+                    <select className="watchlist-status"
                         value={savedAnime.status ?? "planned"}
                         onChange={(e)=> handleStatusChange(savedAnime.mal_id, e.target.value)}
                     >
@@ -56,16 +65,13 @@ export default function WatchListPage( {watchList, setWatchList} ){
                             <option value="watching">Watching</option>
                             <option value="completed">Completed</option>
                     </select>
-                    <button onClick={() => handleRemoveAnime(savedAnime.mal_id)}>remove</button>
+                    <button className="watchlist-remove"
+                    onClick={() => handleRemoveAnime(savedAnime.mal_id)}>remove</button>
                     </div>))}
                     
                 </div>
             }
-
+            </main>
         </div>
     )
 }
-
-// todo
-// fix - users can select same show multiple times..
-// 

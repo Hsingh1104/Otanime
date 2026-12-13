@@ -15,7 +15,7 @@ export default function HomePage(){
                 className="home-page-logo"/>
             <h2>Track, discover, and find your next <span className="pink-bold">anime.</span></h2>
             <p>Browse anime, organize your watchlist, and get recommendations based on what you like.</p>
-            <button onClick={() => navigate (`/discover`)}>Enter</button>
+            <button className="home-enter-button" onClick={() => navigate (`/discover`)}>Enter</button>
             </div>
         </div>
     )

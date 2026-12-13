@@ -20,7 +20,21 @@
     color: #F4A1C4;
 }
 
-.nav-menu {
-    background-color: rgba(23, 43, 77, 0.5);
-    padding: 20px 40 px;
+@media (max-width: 900px) {
+    .nav-menu ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .nav-menu ul {
+        gap: 10px;
+    }
+
+    .nav-menu ul li a {
+        font-size: 12px;
+    }
 }

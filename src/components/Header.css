@@ -1,0 +1,28 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--navy);
+    padding: 15px 30px;
+}
+
+.header-logo {
+    width: 150px;
+    height: auto;
+}
+
+.header h1 {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .header-logo {
+        width: 120px;
+    }
+}

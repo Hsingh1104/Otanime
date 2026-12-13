@@ -1,0 +1,187 @@
+
+/* ANIME DETAILS PAGE */
+
+.anime-detail-page {
+    min-height: 100vh;
+}
+
+/* Main content container */
+
+.anime-detail-content {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 35px;
+
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 35px;
+
+    background-color: rgba(23, 43, 77, 0.9);
+    border: 1px solid var(--lavender);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(23, 43, 77, 0.4);
+    box-sizing: border-box;
+}
+
+/* Anime poster */
+
+.anime-detail-poster {
+    width: 100%;
+    height: auto;
+    display: block;
+    align-self: start;
+
+    border-radius: 12px;
+    border: 2px solid var(--lavender);
+}
+
+/* Anime information */
+
+.anime-detail-info {
+    color: var(--off-white);
+    min-width: 0;
+}
+
+.anime-detail-info h3 {
+    color: var(--off-white);
+    font-size: 32px;
+    margin: 0 0 20px;
+}
+
+/* Score, episodes, airing status */
+
+.anime-detail-info > li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+    margin-bottom: 25px;
+}
+
+.anime-detail-info > li > ul {
+    background-color: var(--lavender);
+    color: var(--navy);
+
+    padding: 8px 15px;
+    margin: 0;
+
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    list-style: none;
+}
+
+.anime-detail-info > li > ul:empty {
+    display: none;
+}
+
+/* Description */
+
+.anime-detail-synopsis {
+    color: var(--off-white);
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* Add to Watchlist and Like buttons */
+
+.anime-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.anime-detail-actions button {
+    background-color: var(--pink);
+    color: var(--navy);
+
+    border: none;
+    border-radius: 25px;
+    padding: 12px 24px;
+
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.anime-detail-actions button:hover {
+    background-color: var(--lavender);
+    transform: translateY(-3px);
+}
+
+.anime-detail-actions br {
+    display: none;
+}
+
+/* Back to Discover button */
+
+.anime-back-button {
+    background-color: transparent;
+    color: var(--off-white);
+
+    border: 1px solid var(--lavender);
+    border-radius: 25px;
+    padding: 12px 24px;
+
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.anime-back-button:hover {
+    background-color: var(--lavender);
+    color: var(--navy);
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 800px) {
+    .anime-detail-content {
+        grid-template-columns: 1fr;
+        margin: 20px 15px;
+        padding: 25px;
+        gap: 25px;
+    }
+
+    .anime-detail-poster {
+        width: 220px;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .anime-detail-info h3 {
+        font-size: 26px;
+        text-align: center;
+    }
+
+    .anime-detail-info > li {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .anime-detail-actions {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .anime-detail-content {
+        margin: 15px 10px;
+        padding: 18px;
+    }
+
+    .anime-detail-poster {
+        width: 190px;
+    }
+
+    .anime-detail-info h3 {
+        font-size: 23px;
+    }
+
+    .anime-detail-synopsis {
+        font-size: 14px;
+    }
+}

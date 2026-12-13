@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
+import "./Cards.css"
 
 export default function Cards( {search} ){
     const [cardData, setCardData] = useState( {data: []} );

@@ -1,0 +1,224 @@
+
+/* WATCHLIST PAGE */
+
+.watchlist-page {
+    min-height: 100vh;
+}
+
+/* Main content */
+
+.watchlist-content {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 0 25px 50px;
+}
+
+/* Page title */
+
+.watchlist-title {
+    color: var(--off-white);
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 30px;
+    text-shadow: 0 3px 10px rgba(23, 43, 77, 0.4);
+}
+
+/* Filter tabs */
+
+.watchlist-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.watchlist-tabs button {
+    background-color: var(--off-white);
+    color: var(--navy);
+    border: 1px solid var(--lavender);
+    border-radius: 25px;
+    padding: 12px 22px;
+
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.watchlist-tabs button:hover {
+    background-color: var(--lavender);
+}
+
+.watchlist-tabs button.active {
+    background-color: var(--pink);
+    border-color: var(--pink);
+    color: var(--navy);
+}
+
+/* Container for saved anime */
+
+.watchlist-items {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Each saved anime row */
+
+.watchlist-item {
+    display: grid;
+    grid-template-columns: 75px minmax(0, 1fr) 170px 100px;
+    align-items: center;
+    gap: 20px;
+
+    background-color: rgba(23, 43, 77, 0.9);
+    border: 1px solid var(--lavender);
+    border-radius: 15px;
+    padding: 15px 20px;
+
+    box-shadow: 0 5px 15px rgba(23, 43, 77, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.watchlist-item:hover {
+    transform: translateY(-3px);
+}
+
+/* Anime poster */
+
+.watchlist-poster {
+    width: 75px;
+    height: 105px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+/* Anime title */
+
+.watchlist-anime-title {
+    color: var(--off-white);
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Status dropdown */
+
+.watchlist-status {
+    background-color: var(--off-white);
+    color: var(--navy);
+    border: 1px solid var(--lavender);
+    border-radius: 20px;
+    padding: 10px 12px;
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* Remove button */
+
+.watchlist-remove {
+    background-color: transparent;
+    color: var(--pink);
+    border: 1px solid var(--pink);
+    border-radius: 20px;
+    padding: 10px 15px;
+
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.watchlist-remove:hover {
+    background-color: var(--pink);
+    color: var(--navy);
+}
+
+/* Empty watchlist message */
+
+.watchlist-empty {
+    color: var(--off-white);
+    background-color: rgba(23, 43, 77, 0.8);
+    border: 1px solid var(--lavender);
+    border-radius: 15px;
+
+    text-align: center;
+    padding: 40px;
+    font-size: 18px;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 900px) {
+    .watchlist-content {
+        padding: 0 20px 40px;
+    }
+
+    .watchlist-item {
+        grid-template-columns: 65px minmax(0, 1fr) 145px 85px;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .watchlist-poster {
+        width: 65px;
+        height: 90px;
+    }
+
+    .watchlist-anime-title {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 700px) {
+    .watchlist-content {
+        margin: 25px auto;
+        padding: 0 15px 40px;
+    }
+
+    .watchlist-title {
+        font-size: 28px;
+    }
+
+    .watchlist-tabs {
+        gap: 8px;
+    }
+
+    .watchlist-tabs button {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+
+    .watchlist-item {
+        grid-template-columns: 70px minmax(0, 1fr);
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .watchlist-poster {
+        width: 70px;
+        height: 100px;
+        grid-row: 1 / 4;
+        align-self: start;
+    }
+
+    .watchlist-anime-title {
+        font-size: 16px;
+    }
+
+    .watchlist-status {
+        grid-column: 2;
+        font-size: 12px;
+    }
+
+    .watchlist-remove {
+        grid-column: 2;
+        justify-self: start;
+        padding: 8px 15px;
+    }
+}
