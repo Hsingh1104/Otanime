@@ -1,6 +1,7 @@
 import "./RecommendationPage.css";
 import Header from "../components/Header";
 import { useState, useEffect } from "react";
+import Cards from "../components/Cards";
 
 export default function RecommendationPage( {likedAnime, setLikedAnime} ) {
     const [selectedAnime, setSelectedAnime] = useState(null);
@@ -14,21 +15,48 @@ export default function RecommendationPage( {likedAnime, setLikedAnime} ) {
         .then((data) => setRecommendations(data.data));
 }, [selectedAnime]);
 
+// remove liked anime:
+    function removeLikedAnime(anime) {
+    if (window.confirm("Are you sure you want to remove this anime?")) {
+        setLikedAnime((prev) =>
+            prev.filter((item) => item.mal_id !== anime.mal_id)
+        );
+
+        if (selectedAnime === anime.mal_id) {
+            setSelectedAnime(null);
+            setRecommendations([]);
+        }
+    }
+}
+
     return (
         <div>
             <Header />
             <section className="liked-anime">
                 <h2>Your Liked Anime</h2>
-
+                {likedAnime.length === 0 && (<p>Like anime from the Discover page to get personalized recommendations!</p>)}
                 {likedAnime.map((anime) => (
-                <button key={anime.mal_id} onClick={() => setSelectedAnime(anime.mal_id)}>
+                <div key={anime.mal_id} className="liked-anime-card">
+                <button onClick={() => setSelectedAnime(anime.mal_id)}>
                     <img
                     src={anime.images.jpg.image_url}
                     alt={anime.title}
                     />
                     <p>{anime.title}</p>
                 </button>
+                <button onClick={() => removeLikedAnime(anime)}>
+                    Remove
+                </button>
+                </div>
                 ))}
+            </section>
+
+            <section className="recommended-anime">
+                <h2>Recommended Anime</h2>
+                {!selectedAnime && (<p>Select one of your liked anime to discover similar shows!</p>)}
+
+{selectedAnime && recommendations.length === 0 && (<p>No recommendations available yet.</p>)}
+                 <Cards animeList={recommendations.map((anime) => anime.entry)}/>
             </section>
 
         </div>

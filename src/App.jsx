@@ -13,11 +13,19 @@ function App() {
     const saved = localStorage.getItem("savedAnime");
     return saved ? JSON.parse(saved) : [];
   });
-  const [likedAnime, setLikedAnime] = useState([]);
+
+  const [likedAnime, setLikedAnime] = useState(() => {
+    const saved = localStorage.getItem("savedLikes");
+    return saved ? JSON.parse(saved) : [];
+  });
 
   useEffect (() => {
     localStorage.setItem("savedAnime", JSON.stringify(watchList));
   }, [watchList]);
+
+  useEffect(() => {
+    localStorage.setItem("savedLikes", JSON.stringify(likedAnime));
+  }, [likedAnime]);
 
   return (
     <div>
