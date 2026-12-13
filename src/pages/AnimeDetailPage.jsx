@@ -3,18 +3,17 @@ import Header from "../components/Header"
 import { useParams, useNavigate } from "react-router"
 import "./AnimeDetailPage.css"
 
-export default function AnimeDetailPage( {setWatchList} ){
+export default function AnimeDetailPage( {setWatchList, likedAnime, setLikedAnime} ){
     const [animeDetails, setAnimeDetails] = useState();
     const {id} = useParams();
     const navigate = useNavigate();
+    const isLiked = likedAnime.some((anime) => anime.mal_id === Number(id));
 
 // updated handler function to prevent duplicates by checking animes from currentList 
     const handleWatchList = () => {
         if (!animeDetails?.data) return;
 
         setWatchList((currentList) => {
-            console.log("Current list:", currentList);
-            console.log("Adding anime ID:", animeDetails.data.mal_id);
             for (let animes of currentList) {
                 if (animes.mal_id === animeDetails.data.mal_id) {
                     return currentList;
@@ -26,6 +25,19 @@ export default function AnimeDetailPage( {setWatchList} ){
             ];
         });
     };
+
+// Like/unlike function
+    function toggleLike(anime) {
+    if (isLiked) {
+        if (window.confirm("Are you sure you want to unlike this anime?")) {
+            setLikedAnime((prev) =>
+                prev.filter((item) => item.mal_id !== anime.mal_id)
+            );
+        }
+    } else {
+        setLikedAnime((prev) => [...prev, anime]);
+    }
+}
             
 
     useEffect(()=> {
@@ -52,7 +64,12 @@ export default function AnimeDetailPage( {setWatchList} ){
                 </ul>
                 <p className="anime-detail-synopsis">{animeDetails?.data?.synopsis?.replace("[Written by MAL Rewrite]", "")}</p>
                 <div className="anime-detail-actions"><button onClick = {handleWatchList}> + ADD TO WATCHLIST!</button>
-                    <button>LIKE 🤍</button>
+                    <button 
+                        disabled={!animeDetails?.data}
+                        onClick={() => toggleLike(animeDetails.data)}
+                    >
+                        {isLiked ? "UNLIKE ♡" : "LIKE 🤍"}
+                    </button>
                     <br/>
                 </div>
                 <button className="anime-back-button" onClick={() => navigate (`/discover`)}>Back To Discover</button>
