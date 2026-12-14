@@ -31,7 +31,7 @@ export default function RecommendationPage( {likedAnime, setLikedAnime} ) {
     }
 
     return (
-        <div>
+        <div className="recommendation-page">
             <Header />
             {animeToRemove && ( 
                 <Confirmation

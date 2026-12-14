@@ -6,6 +6,7 @@ import AnimeDetailPage from './pages/AnimeDetailPage'
 import WatchListPage from './pages/WatchListPage'
 import RecommendationPage from './pages/RecommendationPage'
 import AboutPage from './pages/AboutPage'
+import Footer from './components/Footer'
 import { useState , useEffect} from 'react'
 
 function App() {
@@ -28,7 +29,7 @@ function App() {
   }, [likedAnime]);
 
   return (
-    <div>
+    <div className='layout'>
       <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/discover" element={<DiscoveryPage />} />
@@ -37,7 +38,7 @@ function App() {
           <Route path ="/recommended" element={<RecommendationPage likedAnime={likedAnime} setLikedAnime={setLikedAnime}/>}/>
           <Route path="/about" element={<AboutPage />} />
       </Routes>
-
+    <Footer />
     </div>
   )
 }
