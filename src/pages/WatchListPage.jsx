@@ -1,9 +1,12 @@
 import Header from "../components/Header"
 import { useState, useEffect } from "react"
 import "./WatchListPage.css";
+import Confirmation from "../components/Confirmation";
 
 export default function WatchListPage( {watchList, setWatchList} ){
     const [currentTab, setCurrentTab] = useState("all");
+    const [animeToRemove, setAnimeToRemove] = useState(null);
+
     const filteredList = watchList.filter((anime) => {
         if (currentTab === "all") {
             return true;
@@ -29,12 +32,20 @@ export default function WatchListPage( {watchList, setWatchList} ){
         setWatchList((currentList) =>
         currentList.filter((anime)=> anime.mal_id !== id)
     );
+    setAnimeToRemove(null);
     };
 
 
     return(
         <div className="watchlist-page">
             <Header/>
+            {animeToRemove && (
+                <Confirmation
+                    message="Are you sure you want to remove this anime from your watchlist?"
+                    onCancel={() => setAnimeToRemove(null)}
+                    onConfirm={() => handleRemoveAnime(animeToRemove.mal_id)}
+                />
+            )}
             <main className="watchlist-content">
                 <h2 className="watchlist-title">MY WATCHLIST !</h2>
                     <div className="watchlist-tabs">
@@ -66,7 +77,7 @@ export default function WatchListPage( {watchList, setWatchList} ){
                             <option value="completed">Completed</option>
                     </select>
                     <button className="watchlist-remove"
-                    onClick={() => handleRemoveAnime(savedAnime.mal_id)}>remove</button>
+                    onClick={() => setAnimeToRemove(savedAnime)}>remove</button>
                     </div>))}
                     
                 </div>

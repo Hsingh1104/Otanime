@@ -2,10 +2,12 @@ import "./RecommendationPage.css";
 import Header from "../components/Header";
 import { useState, useEffect } from "react";
 import Cards from "../components/Cards";
+import Confirmation from "../components/Confirmation";
 
 export default function RecommendationPage( {likedAnime, setLikedAnime} ) {
     const [selectedAnime, setSelectedAnime] = useState(null);
     const [recommendations, setRecommendations] = useState([]);
+    const [animeToRemove, setAnimeToRemove] = useState(null);
 
     useEffect(() => {
     if (!selectedAnime) return;
@@ -17,7 +19,6 @@ export default function RecommendationPage( {likedAnime, setLikedAnime} ) {
 
 // remove liked anime:
     function removeLikedAnime(anime) {
-    if (window.confirm("Are you sure you want to remove this anime?")) {
         setLikedAnime((prev) =>
             prev.filter((item) => item.mal_id !== anime.mal_id)
         );
@@ -26,12 +27,19 @@ export default function RecommendationPage( {likedAnime, setLikedAnime} ) {
             setSelectedAnime(null);
             setRecommendations([]);
         }
+        setAnimeToRemove(null);
     }
-}
 
     return (
         <div>
             <Header />
+            {animeToRemove && ( 
+                <Confirmation
+                    message="Are you sure you want to remove this anime?"
+                    onCancel={() => setAnimeToRemove(null)}
+                    onConfirm={() => removeLikedAnime(animeToRemove)}
+                />
+            )}
             <section className="liked-anime">
                 <h2>Your Liked Anime</h2>
                 {likedAnime.length === 0 && (<p>Like anime from the Discover page to get personalized recommendations!</p>)}
@@ -44,7 +52,7 @@ export default function RecommendationPage( {likedAnime, setLikedAnime} ) {
                     />
                     <p>{anime.title}</p>
                 </button>
-                <button onClick={() => removeLikedAnime(anime)}>
+                <button onClick={() => setAnimeToRemove(anime)}>
                     Remove
                 </button>
                 </div>

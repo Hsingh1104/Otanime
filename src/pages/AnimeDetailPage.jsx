@@ -2,9 +2,11 @@ import { useState, useEffect } from "react";
 import Header from "../components/Header"
 import { useParams, useNavigate } from "react-router"
 import "./AnimeDetailPage.css"
+import Confirmation from "../components/Confirmation";
 
 export default function AnimeDetailPage( {setWatchList, likedAnime, setLikedAnime} ){
     const [animeDetails, setAnimeDetails] = useState();
+    const [showConfirmation, setShowConfirmation] = useState(false);
     const {id} = useParams();
     const navigate = useNavigate();
     const isLiked = likedAnime.some((anime) => anime.mal_id === Number(id));
@@ -29,11 +31,7 @@ export default function AnimeDetailPage( {setWatchList, likedAnime, setLikedAnim
 // Like/unlike function
     function toggleLike(anime) {
     if (isLiked) {
-        if (window.confirm("Are you sure you want to unlike this anime?")) {
-            setLikedAnime((prev) =>
-                prev.filter((item) => item.mal_id !== anime.mal_id)
-            );
-        }
+        setShowConfirmation(true);
     } else {
         setLikedAnime((prev) => [...prev, anime]);
     }
@@ -49,6 +47,18 @@ export default function AnimeDetailPage( {setWatchList, likedAnime, setLikedAnim
     return(
         <div className="anime-detail-page">
             <Header/>
+            {showConfirmation && (
+                <Confirmation
+                    message="Are you sure you want to unlike this anime?"
+                    onCancel={() => setShowConfirmation(false)}
+                    onConfirm={() => {
+                        setLikedAnime((prev) =>
+                            prev.filter((item) => item.mal_id !== Number(id))
+                            );
+                        setShowConfirmation(false);
+                    }}
+                />
+            )}
             <main className="anime-detail-content">
             <img 
                 className="anime-detail-poster"
