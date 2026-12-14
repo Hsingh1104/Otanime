@@ -1,0 +1,76 @@
+.about-content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 30px;
+    padding: 30px;
+    color: var(--navy);
+}
+
+.random-anime {
+    text-align: center;
+    max-width: 220px;
+}
+
+.random-anime img {
+    width: 220px;
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+.about-info {
+    max-width: 500px;
+    width: 100%;
+}
+
+.suggestion-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.suggestion-form input,
+.suggestion-form textarea {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid var(--navy);
+}
+
+.suggestion-form textarea {
+    min-height: 80px;
+}
+
+.suggestion-form button {
+    background-color: var(--navy);
+    color: var(--off-white);
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .about-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .about-info {
+        text-align: center;
+    }
+}
+
+/* mobile */
+@media (max-width: 480px) {
+    .about-content {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .random-anime img {
+        width: 150px;
+    }
+}

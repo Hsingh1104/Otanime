@@ -10,7 +10,7 @@ export default function Navigation(){
                 <li><Link to="/">Home</Link></li>
                 <li><Link to="/discover">Discover</Link></li>
                 <li><Link to="/watchlist">Watchlist</Link></li>
-                <li><Link to="/recommendation">Recommendations</Link></li>
+                <li><Link to="/recommended">Recommendations</Link></li>
                 <li><Link to="/about">About</Link></li>
                 </ul>
             </nav>
