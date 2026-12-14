@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 
 export default function AboutPage() {
     const [randomAnime, setRandomAnime] = useState(null);
+    const [submitted, setSubmitted] = useState(false);
 
 // fetch a random anime when the page loads
     useEffect(() => {
@@ -15,7 +16,7 @@ export default function AboutPage() {
 // handler for suggestion form
     function handleSubmit(e) {
         e.preventDefault();
-        alert("Thank you for your suggestion!");
+        setSubmitted(true);
         e.target.reset()}
 
     return(
@@ -50,6 +51,7 @@ export default function AboutPage() {
                     <textarea required />
 
                     <button type="submit">Submit</button>
+                    {submitted && (<p>Thank you!</p>)}
                 </form>
                 </div>
                 </section>
