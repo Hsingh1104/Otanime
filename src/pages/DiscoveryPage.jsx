@@ -5,6 +5,14 @@ import "./DiscoveryPage.css";
 
 export default function DiscoveryPage(){
     const [search, setSearch] = useState("");
+    const [cardData, setCardData] = useState( {data: []} );
+    const userSearch = search.trim();
+
+    useEffect(() => {
+        fetch(`https://api.tenrai.org/v1/anime?q=${userSearch}&order_by=members&sort=desc&sfw-strict`)
+            .then((response) => response.json())
+            .then((data) => setCardData(data));
+    }, [userSearch]);
 
     return(
         <div className="discovery-page">
@@ -19,7 +27,7 @@ export default function DiscoveryPage(){
             value={search}
             onChange={(e)=> setSearch(e.target.value)}
             />
-        <Cards search={search}/>
+        <Cards animeList={cardData.data}/>
         </div>
         </div>
     )
