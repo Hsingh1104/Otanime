@@ -7,7 +7,7 @@ export default function Header(){
         <header className="header">
             <img
             className="header-logo"
-            src="/images/OtanimeLogo.png"
+            src={`${import.meta.env.BASE_URL}images/OtanimeLogo.png`}
             alt="Otanime"
             />
             <Navigation />

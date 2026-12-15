@@ -10,7 +10,7 @@ export default function HomePage(){
             <Navigation/>
             <div className="home-page-content">
             <img
-                src= "/images/OtanimeLogo.png"
+                src= {`${import.meta.env.BASE_URL}images/OtanimeLogo.png`}
                 alt= "Otanime Logo"
                 className="home-page-logo"/>
             <h2>Track, discover, and find your next <span className="pink-bold">anime.</span></h2>
